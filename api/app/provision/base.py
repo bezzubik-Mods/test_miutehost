@@ -1,0 +1,19 @@
+from __future__ import annotations
+from abc import ABC, abstractmethod
+
+class ProvisionedServer(dict):
+    """Normalized server object returned by provision backends."""
+
+class ProvisionBackend(ABC):
+    @abstractmethod
+    async def create(self, *, name: str, image: str, limits: dict, owner_tag: str) -> ProvisionedServer: ...
+    @abstractmethod
+    async def get(self, external_id: str) -> ProvisionedServer: ...
+    @abstractmethod
+    async def list(self, *, owner_tag: str | None = None) -> list[ProvisionedServer]: ...
+    @abstractmethod
+    async def delete(self, external_id: str) -> None: ...
+    @abstractmethod
+    async def power(self, external_id: str, action: str) -> None: ...
+    @abstractmethod
+    async def logs(self, external_id: str, tail: int = 100) -> str: ...
